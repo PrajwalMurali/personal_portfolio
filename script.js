@@ -355,7 +355,7 @@ if (typeof Typed !== "undefined") {
     const footerEl = document.querySelector("footer");
     function keepAvatarAboveFooter() {
         if (!footerEl) return;
-        const baseBottom = window.innerWidth <= 768 ? 14 : 28;
+        const baseBottom = window.innerWidth <= 768 ? 10 : 28;
         const rect = footerEl.getBoundingClientRect();
         const overlap = window.innerHeight - rect.top;
         if (overlap > 0) {
@@ -382,14 +382,32 @@ if (typeof Typed !== "undefined") {
     }, { passive: true });
 
     if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+        function getMobileLeftX() {
+            const w = companion.offsetWidth || 64;
+            return -(window.innerWidth - w - 20);
+        }
+
         const sectionMoves = {
-            home:       { x: 0,       y: 0,   mx: 0,       my: 0,   msg: "HI! I'M PRAJWAL" },
-            about:      { x: "-72vw", y: -20, mx: "-62vw", my: -18, msg: "M.SC DATA SCIENCE" },
-            experience: { x: 0,       y: -30, mx: 0,       my: -28, msg: "EDUNET AI INTERN" },
-            projects:   { x: "-72vw", y: -15, mx: "-62vw", my: -14, msg: "NAMMA RASTE // YOLOv8" },
-            skills:     { x: 0,       y: -25, mx: 0,       my: -24, msg: "PYTHON • SQL • ML" },
-            contact:    { x: "-36vw", y: -10, mx: "-30vw", my: -12, msg: "LET'S CONNECT!" }
+            home:       { x: 0,       y: 0,   side: "right", msg: "HI! I'M PRAJWAL" },
+            about:      { x: "-72vw", y: -20, side: "left",  msg: "M.SC DATA SCIENCE" },
+            experience: { x: 0,       y: -30, side: "right", msg: "EDUNET AI INTERN" },
+            projects:   { x: "-72vw", y: -15, side: "left",  msg: "NAMMA RASTE // YOLOv8" },
+            skills:     { x: 0,       y: -25, side: "right", msg: "PYTHON • SQL • ML" },
+            contact:    { x: "-36vw", y: -10, side: "right", msg: "LET'S CONNECT!" }
         };
+
+        function moveCompanion(cfg) {
+            const isSmall = window.innerWidth <= 768;
+            const targetX = isSmall ? (cfg.side === "left" ? getMobileLeftX() : 0) : cfg.x;
+            const targetY = isSmall ? 0 : cfg.y;
+            gsap.to(companion, {
+                x: targetX,
+                y: targetY,
+                duration: 0.9,
+                ease: "power3.out"
+            });
+            if (speech) speech.textContent = cfg.msg;
+        }
 
         Object.entries(sectionMoves).forEach(([id, cfg]) => {
             const el = document.getElementById(id);
@@ -398,26 +416,8 @@ if (typeof Typed !== "undefined") {
                 trigger: el,
                 start: "top 55%",
                 end: "bottom 45%",
-                onEnter: () => {
-                    const isSmall = window.innerWidth <= 768;
-                    gsap.to(companion, {
-                        x: isSmall ? cfg.mx : cfg.x,
-                        y: isSmall ? cfg.my : cfg.y,
-                        duration: 1.0,
-                        ease: "power3.out"
-                    });
-                    if (speech) speech.textContent = cfg.msg;
-                },
-                onEnterBack: () => {
-                    const isSmall = window.innerWidth <= 768;
-                    gsap.to(companion, {
-                        x: isSmall ? cfg.mx : cfg.x,
-                        y: isSmall ? cfg.my : cfg.y,
-                        duration: 1.0,
-                        ease: "power3.out"
-                    });
-                    if (speech) speech.textContent = cfg.msg;
-                }
+                onEnter: () => moveCompanion(cfg),
+                onEnterBack: () => moveCompanion(cfg)
             });
         });
     }

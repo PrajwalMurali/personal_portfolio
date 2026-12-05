@@ -1426,33 +1426,60 @@ footer {
 
     .form-inputs { grid-template-columns: 1fr; }
 
+    .section {
+        padding: 72px 0 84px;
+    }
+
     .avatar-companion {
-        bottom: 14px;
-        right: 14px;
+        bottom: 10px;
+        right: 10px;
+        opacity: 0.9;
+    }
+    .avatar-companion:active,
+    .avatar-companion:hover {
+        opacity: 1;
     }
     .avatar-3d-rig {
-        width: 88px;
-        height: 88px;
+        width: 64px;
+        height: 64px;
     }
     .avatar-portrait-wrap {
-        width: 68px;
-        height: 68px;
+        width: 50px;
+        height: 50px;
+    }
+    .avatar-hud-tag {
+        font-size: 0.48rem;
+        padding: 1px 6px;
+        bottom: -7px;
     }
     .avatar-speech {
-        font-size: 0.6rem;
-        top: -30px;
-        padding: 3px 9px;
+        font-size: 0.54rem;
+        top: -24px;
+        padding: 2px 7px;
     }
 }
 
 @media (max-width: 480px) {
     .wrapper { padding: 0 16px; }
-    .section { padding: 72px 0 28px; }
+    .section { padding: 68px 0 80px; }
     .hud-card { padding: 20px 16px; }
     .hud-badge { font-size: 0.68rem; padding: 6px 11px; }
     .featured-text-btn .btn { width: 100%; justify-content: center; }
     .cert-list li { flex-direction: column; align-items: flex-start; gap: 4px; }
     .exp-top { flex-wrap: wrap; }
+
+    .avatar-3d-rig {
+        width: 54px;
+        height: 54px;
+    }
+    .avatar-portrait-wrap {
+        width: 42px;
+        height: 42px;
+    }
+    .avatar-speech {
+        font-size: 0.5rem;
+        top: -22px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
