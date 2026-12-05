@@ -393,7 +393,7 @@ if (typeof Typed !== "undefined") {
                 start: "top 55%",
                 end: "bottom 45%",
                 onEnter: () => {
-                    const isSmall = window.innerWidth < 768;
+                    const isSmall = window.innerWidth <= 768;
                     gsap.to(companion, {
                         x: isSmall ? 0 : cfg.x,
                         y: isSmall ? 0 : cfg.y,
@@ -403,7 +403,7 @@ if (typeof Typed !== "undefined") {
                     if (speech) speech.textContent = cfg.msg;
                 },
                 onEnterBack: () => {
-                    const isSmall = window.innerWidth < 768;
+                    const isSmall = window.innerWidth <= 768;
                     gsap.to(companion, {
                         x: isSmall ? 0 : cfg.x,
                         y: isSmall ? 0 : cfg.y,

@@ -924,6 +924,8 @@ nav#header.scrolled {
 .avatar-modal-card {
     position: relative;
     width: min(640px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
     padding: 32px 28px;
     border-radius: 22px;
     background: linear-gradient(155deg, rgba(12, 30, 66, 0.94), rgba(3, 7, 18, 0.96));
