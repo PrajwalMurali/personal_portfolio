@@ -302,7 +302,71 @@ if (typeof Typed !== "undefined") {
     const companion = document.getElementById("prajwal-avatar-3d");
     const rig = document.getElementById("avatar3dRig");
     const speech = document.getElementById("avatarSpeech");
+    const modal = document.getElementById("avatarModal");
+    const backdrop = document.getElementById("avatarModalBackdrop");
+    const backBtn = document.getElementById("avatarBackBtn");
     if (!companion || !rig) return;
+
+    function openAvatarModal() {
+        if (!modal) return;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        companion.classList.add("is-hidden");
+        if (window.location.hash !== "#avatar-profile") {
+            history.pushState({ avatarOpen: true }, "", "#avatar-profile");
+        }
+    }
+
+    function closeAvatarModal(fromPopState = false) {
+        if (!modal || !modal.classList.contains("open")) return;
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        companion.classList.remove("is-hidden");
+        if (!fromPopState && window.location.hash === "#avatar-profile") {
+            history.back();
+        }
+    }
+
+    companion.addEventListener("click", openAvatarModal);
+    if (backBtn) backBtn.addEventListener("click", () => closeAvatarModal(false));
+    if (backdrop) backdrop.addEventListener("click", () => closeAvatarModal(false));
+
+    document.querySelectorAll(".modal-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+            if (modal) {
+                modal.classList.remove("open");
+                modal.setAttribute("aria-hidden", "true");
+                companion.classList.remove("is-hidden");
+            }
+        });
+    });
+
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAvatarModal(false);
+    });
+
+    window.addEventListener("popstate", () => {
+        if (modal && modal.classList.contains("open")) {
+            closeAvatarModal(true);
+        }
+    });
+
+    // Keep floating avatar cleanly above the footer when scrolled to bottom
+    const footerEl = document.querySelector("footer");
+    function keepAvatarAboveFooter() {
+        if (!footerEl) return;
+        const baseBottom = window.innerWidth <= 768 ? 14 : 28;
+        const rect = footerEl.getBoundingClientRect();
+        const overlap = window.innerHeight - rect.top;
+        if (overlap > 0) {
+            companion.style.bottom = `${baseBottom + overlap + 16}px`;
+        } else {
+            companion.style.bottom = `${baseBottom}px`;
+        }
+    }
+    window.addEventListener("scroll", keepAvatarAboveFooter, { passive: true });
+    window.addEventListener("resize", keepAvatarAboveFooter, { passive: true });
+    keepAvatarAboveFooter();
 
     // 3D mouse tilt on Prajwal's avatar medallion
     window.addEventListener("mousemove", (e) => {

@@ -21,9 +21,9 @@
     <!-- Full-Viewport Three.js 3D Neural Particle & Cyber-Core Canvas -->
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-    <!-- Floating 3D Scroll-Companion Avatar of Prajwal -->
-    <div id="prajwal-avatar-3d" class="avatar-companion" aria-hidden="true">
-        <div class="avatar-speech" id="avatarSpeech">SYS: READY</div>
+    <!-- Floating 3D Scroll-Companion Avatar of Prajwal (Clickable) -->
+    <button id="prajwal-avatar-3d" class="avatar-companion" type="button" aria-label="Open Prajwal Murali Data Science Card">
+        <div class="avatar-speech" id="avatarSpeech">HI! CLICK ME</div>
         <div class="avatar-3d-rig" id="avatar3dRig">
             <div class="avatar-ring ring-outer"></div>
             <div class="avatar-ring ring-inner"></div>
@@ -32,6 +32,72 @@
                 <img src="./profile pic.jpg" alt="Prajwal 3D Avatar">
             </div>
             <div class="avatar-hud-tag">PRAJWAL // AI</div>
+        </div>
+    </button>
+
+    <!-- Expanded Holographic Character Dossier Modal -->
+    <div id="avatarModal" class="avatar-modal" aria-hidden="true" role="dialog" aria-labelledby="modalName">
+        <div class="avatar-modal-backdrop" id="avatarModalBackdrop"></div>
+        <div class="avatar-modal-card" id="avatarModalCard">
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+
+            <button type="button" class="modal-back-btn" id="avatarBackBtn">
+                <i class="uil uil-arrow-left"></i> <span>Back</span>
+            </button>
+
+            <div class="modal-hero-row">
+                <div class="modal-avatar-stage">
+                    <div class="avatar-ring ring-outer"></div>
+                    <div class="avatar-ring ring-inner"></div>
+                    <div class="modal-portrait-ring">
+                        <img src="./profile pic.jpg" alt="Prajwal Murali">
+                    </div>
+                </div>
+
+                <div class="modal-identity">
+                    <span class="section-kicker">DATA SCIENTIST // PLAYER PROFILE</span>
+                    <h2 id="modalName">Prajwal Murali</h2>
+                    <p class="modal-role">M.Sc Data Science • Batch 2026–28</p>
+                    <p class="modal-uni"><i class="uil uil-university"></i> CHRIST (Deemed to be University), Bengaluru</p>
+                </div>
+            </div>
+
+            <div class="modal-stats-grid">
+                <div class="stat-box">
+                    <small>PRIMARY FOCUS</small>
+                    <strong>Data Analytics &amp; ML</strong>
+                </div>
+                <div class="stat-box">
+                    <small>FLAGSHIP BUILD</small>
+                    <strong>Namma Raste (YOLOv8)</strong>
+                </div>
+                <div class="stat-box">
+                    <small>EDUCATION</small>
+                    <strong>BCA (8.04) → M.Sc (3.04/4)</strong>
+                </div>
+                <div class="stat-box">
+                    <small>ACHIEVEMENT</small>
+                    <strong>1st Place — Inno Pitch</strong>
+                </div>
+            </div>
+
+            <div class="modal-badges-row">
+                <span><i class="uil uil-robot"></i> Edunet AI Intern</span>
+                <span><i class="uil uil-camera"></i> Media Team Lead</span>
+                <span><i class="uil uil-chart-bar"></i> Python • SQL • Tableau</span>
+            </div>
+
+            <div class="modal-actions">
+                <a href="#projects" class="btn btn-primary modal-nav-link">
+                    <span>Explore Namma Raste</span> <i class="uil uil-rocket"></i>
+                </a>
+                <a href="#contact" class="btn btn-outline modal-nav-link">
+                    <span>Contact Me</span> <i class="uil uil-message"></i>
+                </a>
+            </div>
         </div>
     </div>
 
