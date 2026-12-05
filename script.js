@@ -368,21 +368,27 @@ if (typeof Typed !== "undefined") {
     window.addEventListener("resize", keepAvatarAboveFooter, { passive: true });
     keepAvatarAboveFooter();
 
-    // 3D mouse tilt on Prajwal's avatar medallion
-    window.addEventListener("mousemove", (e) => {
-        const nx = (e.clientX / window.innerWidth) * 2 - 1;
-        const ny = (e.clientY / window.innerHeight) * 2 - 1;
+    // 3D mouse & touch tilt on Prajwal's avatar medallion
+    function updateTilt(clientX, clientY) {
+        const nx = (clientX / window.innerWidth) * 2 - 1;
+        const ny = (clientY / window.innerHeight) * 2 - 1;
         rig.style.transform = `rotateY(${nx * 22}deg) rotateX(${-ny * 16}deg)`;
+    }
+    window.addEventListener("mousemove", (e) => updateTilt(e.clientX, e.clientY), { passive: true });
+    window.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+            updateTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }
     }, { passive: true });
 
     if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
         const sectionMoves = {
-            home:       { x: 0,    y: 0,   msg: "HI! I'M PRAJWAL" },
-            about:      { x: "-72vw", y: -20, msg: "M.SC DATA SCIENCE" },
-            experience: { x: 0,    y: -30, msg: "EDUNET AI INTERN" },
-            projects:   { x: "-72vw", y: -15, msg: "NAMMA RASTE // YOLOv8" },
-            skills:     { x: 0,    y: -25, msg: "PYTHON • SQL • ML" },
-            contact:    { x: "-36vw", y: -10, msg: "LET'S CONNECT!" }
+            home:       { x: 0,       y: 0,   mx: 0,       my: 0,   msg: "HI! I'M PRAJWAL" },
+            about:      { x: "-72vw", y: -20, mx: "-62vw", my: -18, msg: "M.SC DATA SCIENCE" },
+            experience: { x: 0,       y: -30, mx: 0,       my: -28, msg: "EDUNET AI INTERN" },
+            projects:   { x: "-72vw", y: -15, mx: "-62vw", my: -14, msg: "NAMMA RASTE // YOLOv8" },
+            skills:     { x: 0,       y: -25, mx: 0,       my: -24, msg: "PYTHON • SQL • ML" },
+            contact:    { x: "-36vw", y: -10, mx: "-30vw", my: -12, msg: "LET'S CONNECT!" }
         };
 
         Object.entries(sectionMoves).forEach(([id, cfg]) => {
@@ -395,8 +401,8 @@ if (typeof Typed !== "undefined") {
                 onEnter: () => {
                     const isSmall = window.innerWidth <= 768;
                     gsap.to(companion, {
-                        x: isSmall ? 0 : cfg.x,
-                        y: isSmall ? 0 : cfg.y,
+                        x: isSmall ? cfg.mx : cfg.x,
+                        y: isSmall ? cfg.my : cfg.y,
                         duration: 1.0,
                         ease: "power3.out"
                     });
@@ -405,8 +411,8 @@ if (typeof Typed !== "undefined") {
                 onEnterBack: () => {
                     const isSmall = window.innerWidth <= 768;
                     gsap.to(companion, {
-                        x: isSmall ? 0 : cfg.x,
-                        y: isSmall ? 0 : cfg.y,
+                        x: isSmall ? cfg.mx : cfg.x,
+                        y: isSmall ? cfg.my : cfg.y,
                         duration: 1.0,
                         ease: "power3.out"
                     });
