@@ -731,7 +731,7 @@ nav#header.scrolled {
     color: var(--cyan-soft);
 }
 
-/* ---------- FLAGSHIP PROJECT: NAMMA RASTE ---------- */
+/* ---------- PROJECT: NAMMA RASTE ---------- */
 .project-showcase {
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
