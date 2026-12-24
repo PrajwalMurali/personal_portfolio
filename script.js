@@ -420,6 +420,18 @@ if (typeof Typed !== "undefined") {
                 onEnterBack: () => moveCompanion(cfg)
             });
         });
+
+        const imaginisEl = document.getElementById("imaginis-studio");
+        if (imaginisEl && speech) {
+            ScrollTrigger.create({
+                trigger: imaginisEl,
+                start: "top 60%",
+                end: "bottom 40%",
+                onEnter: () => { speech.textContent = "IMAGINIS STUDIOS // 4K"; },
+                onEnterBack: () => { speech.textContent = "IMAGINIS STUDIOS // 4K"; },
+                onLeaveBack: () => { speech.textContent = sectionMoves.projects.msg; }
+            });
+        }
     }
 })();
 
